@@ -16,3 +16,5 @@ This file will be the one were we place all of our code for now, and will be ref
 
 In the app file, you can write `print("Hello, World!")`.
 If all goes well, attempting to run the launcher file will print a loading message followed by `Hello, World!`
+
+At this point, you may wonder why your code must be in `app/app.lua`. This path is defined in the launcher file. We will discuss later how you may edit paths in the launcher file.
