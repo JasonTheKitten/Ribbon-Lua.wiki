@@ -8,7 +8,7 @@ There will be a program to set up your app.
 For now, clone this repo into a folder named after your project.
 Rename `cplatide.lua` to have the same names as this new folder. This file will be reffered to as the launcher file.
 
-Add `ribbon` to your `.gitignore` file. Later, we will discuss how you can put Ribbon in a seperate folder than your app.
+Remove `app` and instead add `ribbon` from/to your `.gitignore` file. Later, we will discuss how you can put Ribbon in a seperate folder than your app.
 
 In the directory you have cloned, create a folder named `app`.
 In this file, create a file called `app.lua`.
