@@ -11,14 +11,11 @@ local class = ribbon.require "class"
 local statics = ribbon.require "statics"
 local process = ribbon.require "process"
 
-local BlockComponent = ribbon.require("component/blockcomponent").BlockComponent
-local Button = ribbon.require("component/button").Button
-local Label = ribbon.require("component/label").Label
-
 local COLORS = statics.get("colors")
 
 local running, doRefresh = true, true
 basecomponent.execute(function(gd)
+	local ctx = gd()
 	local baseComponent = class.new(basecomponent.BaseComponent, ctx, process)
 	local viewport = baseComponent:getDefaultComponent()
 	
@@ -38,3 +35,14 @@ end)
 ```
 
 The code required to setup a GUI will be reduced in later versions of Ribbon.
+
+The functionality of this code is as follows:
+1. Get the Ribbon object
+2. Import required modules
+3. Get the static list of colors, to avoid magic numbers
+4. Define doRefresh - which indicates if the screen has been update - and running - which indicates if the application has not been closed.
+5. Set up the system that automatically manages our displays
+6. Get the component system associated with the default display and events. Create a new component.
+7. Execute your code
+8. While your application is running, redraw the application if it has been updated or resized, and then process any event listeners registered by your application.
+9. Once the application has finished running, clear the screen, exit the context manager, and then end the program.
