@@ -6,13 +6,13 @@ OC and CC interfaces may not be available unless explicitly requested by the pro
 
 There will be a program to set up your app.
 For now, clone this repo into a folder named after your project.
-Rename `cplatide.lua` to have the same names as this new folder. This file will be reffered to as the launcher file.
+Rename `sample.lua` to have the same names as this new folder, and move it directly into your app's root folder. This file will be referred to as the launcher file.
 
-Remove `app` and instead add `ribbon` from/to your `.gitignore` file. Later, we will discuss how you can put Ribbon in a seperate folder than your app.
+If using git, remove `app` and instead add `ribbon` from/to your `.gitignore` file. Later, we will discuss how you can put Ribbon in a separate folder than your app.
 
 In the directory you have cloned, create a folder named `app`.
 In this file, create a file called `app.lua`.
-This file will be the one were we place all of our code for now, and will be reffered to as the app file.
+This file will be the one were we place all of our code for now, and will be referred to as the app file.
 
 In the app file, you can write `print("Hello, World!")`.
 If all goes well, attempting to run the launcher file will print a loading message followed by `Hello, World!`
