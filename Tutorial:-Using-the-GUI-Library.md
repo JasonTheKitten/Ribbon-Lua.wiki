@@ -17,7 +17,7 @@ local Label = ribbon.require("component/label").Label
 
 local COLORS = statics.get("colors")
 
-local running, doRefresh = true, false
+local running, doRefresh = true, true
 basecomponent.execute(function(gd)
 	local baseComponent = class.new(basecomponent.BaseComponent, ctx, process)
 	local viewport = baseComponent:getDefaultComponent()
@@ -25,14 +25,12 @@ basecomponent.execute(function(gd)
         --Your code here
 
 	--Main
-	baseComponent:render()
-	coroutine.yield()
 	while running do
-		coroutine.yield()
 		if doRefresh or baseComponent:update() then 
 			baseComponent:render()
 			doRefresh = false
 		end
+                coroutine.yield()
 	end
 	
 	ctx.clear(COLORS.BLACK)
