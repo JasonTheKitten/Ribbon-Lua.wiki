@@ -36,6 +36,7 @@ basecomponent.execute(function(gd)
 	end
 	
 	ctx.clear(COLORS.BLACK)
-end)```
+end)
+```
 
 The code required to setup a GUI will be reduced in later versions of Ribbon.
