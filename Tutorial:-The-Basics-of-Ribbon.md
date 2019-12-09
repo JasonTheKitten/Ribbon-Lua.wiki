@@ -17,10 +17,10 @@ For example:
 
 ```local environment = ribbon.require "environment"```
 
-You may import other files with either `ribbon.reqpath` or `loadfile`. Please not that `ribbon.reqpath` does not re-run the file when called multiple times.
+You may import other files with either `ribbon.reqpath` or `loadfile`. Please note that `ribbon.reqpath` does not re-run the file when called multiple times.
 
 For example:
 
-```local myapi = ribbon.reqpath "myapi"```
+```local myapi = ribbon.reqpath "${APP}/api/myapi"```
 
 There are more arguments to this function, including whether you would like to disable Ribbon's path resolving system.
