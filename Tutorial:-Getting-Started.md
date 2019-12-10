@@ -8,7 +8,7 @@ One day, there will be a program to set up your app.
 For now, clone this repo into a folder called ribbon inside a folder named after your project.
 Rename `sample.lua` to have the same name as your app's root folder, and move it directly into your app's root folder. This file will be referred to as the launcher file.
 
-If using git, remove `app` and instead add `ribbon` from/to your `.gitignore` file. Later, we will discuss how you can put Ribbon in a separate folder than your app.
+If using git, it is recommended that you add `ribbon` to your `.gitignore` file. Later, we will discuss how you can put Ribbon in a separate folder than your app.
 
 In the directory you have cloned, create a folder named `app`.
 In this file, create a file called `app.lua`.
