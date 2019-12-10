@@ -13,7 +13,7 @@ local process = ribbon.require "process"
 
 local COLORS = statics.get("colors")
 
-local running, doRefresh = true, true
+local running, doRefresh, doGraphicsRefresh = true, true, true
 basecomponent.execute(function(gd)
 	local ctx = gd()
 	local baseComponent = class.new(basecomponent.BaseComponent, ctx, process)
@@ -25,7 +25,10 @@ basecomponent.execute(function(gd)
 	while running do
 		if doRefresh or baseComponent:update() then 
 			baseComponent:render()
-			doRefresh = false
+			doRefresh, doGraphicsRefresh = false, false
+		elseif doGraphicsRefresh then
+			baseComponent:renderGraphics()
+			doGraphicsRefresh = false
 		end
                 coroutine.yield()
 	end
