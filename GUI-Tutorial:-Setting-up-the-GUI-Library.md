@@ -9,32 +9,20 @@ local ribbon = require()
 local basecomponent = ribbon.require "component/basecomponent"
 local class = ribbon.require "class"
 local statics = ribbon.require "statics"
-local process = ribbon.require "process"
 
 local COLORS = statics.get("colors")
 
-local running, doRefresh, doGraphicsRefresh = true, true, true
-basecomponent.execute(function(gd)
-	local ctx = gd()
-	local baseComponent = class.new(basecomponent.BaseComponent, ctx, process)
-	local viewport = baseComponent:getDefaultComponent()
-	
-        --Your code here
+local running = true
+local baseComponent, viewport = class.new(basecomponent.BaseComponent):getComponents()
 
-	--Main
-	while running do
-		if doRefresh or baseComponent:update() then 
-			baseComponent:render()
-			doRefresh, doGraphicsRefresh = false, false
-		elseif doGraphicsRefresh then
-			baseComponent:renderGraphics()
-			doGraphicsRefresh = false
-		end
-                coroutine.yield()
-	end
-	
-	ctx.clear(COLORS.BLACK)
+--Your code here
+
+--Main
+while running do
+	baseComponent:renderUpdated()
+	coroutine.yield()
 end)
+ctx.clear(COLORS.BLACK)
 ```
 
 The code required to setup a GUI will be reduced in later versions of Ribbon.
