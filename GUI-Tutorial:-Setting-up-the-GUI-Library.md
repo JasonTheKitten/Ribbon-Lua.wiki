@@ -26,8 +26,6 @@ end
 ctx.clear(COLORS.BLACK)
 ```
 
-The code required to setup a GUI will be reduced in later versions of Ribbon.
-
 The functionality of this code is as follows:
 1. Get the Ribbon object
 2. Import required modules
