@@ -31,9 +31,8 @@ The functionality of this code is as follows:
 1. Get the Ribbon object
 2. Import required modules
 3. Get the static list of colors, to avoid magic numbers
-4. Define doRefresh - which indicates if the screen has been update - and running - which indicates if the application has not been closed.
-5. Set up the system that automatically manages our displays
-6. Get the component system associated with the default display and events. Create a new component.
-7. Execute your code
-8. While your application is running, redraw the application if it has been updated or resized, and then process any event listeners registered by your application.
-9. Once the application has finished running, clear the screen, exit the context manager, and then end the program.
+4. Define running, which indicates if the application has not been closed.
+5. Get the component system associated with the default display and events. Create a new component.
+6. Execute your code
+7. While your application is running, redraw the application if it has been updated or resized, and then process any event listeners registered by your application.
+8. Once the application has finished running, clear the screen, and then end the program.
