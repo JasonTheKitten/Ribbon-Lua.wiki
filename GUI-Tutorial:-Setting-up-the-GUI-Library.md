@@ -6,14 +6,15 @@ To start off with, we need to create some template code. It is as follows:
 ```
 local ribbon = require()
 
-local basecomponent = ribbon.require "component/basecomponent"
 local class = ribbon.require "class"
 local statics = ribbon.require "statics"
+
+local BaseComponent = ribbon.require("component/basecomponent").BaseComponent
 
 local COLORS = statics.get("colors")
 
 local running = true
-local baseComponent, viewport = class.new(basecomponent.BaseComponent):getComponents()
+local baseComponent, viewport = class.new(BaseComponent):getComponents()
 
 --Your code here
 
@@ -21,7 +22,7 @@ local baseComponent, viewport = class.new(basecomponent.BaseComponent):getCompon
 while running do
 	baseComponent:renderUpdated()
 	coroutine.yield()
-end)
+end
 ctx.clear(COLORS.BLACK)
 ```
 
